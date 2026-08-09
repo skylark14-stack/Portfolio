@@ -1,0 +1,302 @@
+/* ==========================================================================
+   Global Reset & Framework Variables
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --bg-dark: #0b0c10;
+    --bg-light: #1f2833;
+    --text-white: #ffffff;
+    --text-gray: #a5a6a9;
+    --accent-glow: #66fcf1;
+    --accent-purple: #8a2be2;
+    --sidebar-width: 300px;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   Header: Updated for Left-Side Navigation
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: row-reverse; /* Logo to right, menu to left */
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 5%;
+    background: transparent;
+    z-index: 1001;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent-glow);
+    letter-spacing: 2px;
+}
+
+.menu-checkbox {
+    display: none;
+}
+
+/* ==========================================================================
+   Interactive Hamburger: Left-Aligned Transition
+   ========================================================================== */
+.hamburger-label {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    cursor: pointer;
+    z-index: 1002;
+}
+
+.hamburger-line {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--text-white);
+    border-radius: 2px;
+    transition: all 0.4s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+.menu-checkbox:checked ~ .navbar .line-1 {
+    transform: translateY(9px) rotate(45deg);
+    background-color: var(--accent-glow);
+}
+
+.menu-checkbox:checked ~ .navbar .line-2 {
+    opacity: 0;
+    transform: translateX(20px); /* Slides right when transforming */
+}
+
+.menu-checkbox:checked ~ .navbar .line-3 {
+    transform: translateY(-9px) rotate(-45deg);
+    background-color: var(--accent-glow);
+}
+
+/* ==========================================================================
+   Sidebar: Left-Slide Animation Panel
+   ========================================================================== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: calc(-1 * var(--sidebar-width)); /* Hidden off-screen left */
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: rgba(18, 20, 28, 0.96);
+    backdrop-filter: blur(15px);
+    border-right: 1px solid rgba(255, 255, 255, 0.05); /* Border on right */
+    padding: 120px 40px;
+    z-index: 1000;
+    transition: left 1s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.menu-checkbox:checked ~ .sidebar {
+    left: 0; /* Slides in from left */
+}
+
+.sidebar .nav-links {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    gap: 35px;
+}
+
+.sidebar .nav-links a {
+    color: var(--text-white);
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.sidebar .nav-links a:hover, 
+.sidebar .nav-links a.active {
+    color: var(--accent-glow);
+    transform: translateX(8px); /* Shifts right on hover */
+    text-shadow: 0 0 10px rgba(102, 252, 241, 0.4);
+}
+
+/* ==========================================================================
+   Global Content Containers
+   ========================================================================== */
+.page-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.standard-padding { padding-top: 120px; padding-bottom: 60px; }
+.inner-section { width: 100%; max-width: 1100px; padding: 0 5%; }
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+    letter-spacing: 1px;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background-color: var(--accent-glow);
+    margin: 12px auto 0;
+}
+
+/* ==========================================================================
+   Hero & Buttons
+   ========================================================================== */
+.hero {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at center, #1f2833 0%, #0b0c10 100%);
+}
+
+.hero-content h1 { font-size: 3.5rem; margin-bottom: 15px; }
+.highlight { color: var(--accent-glow); text-shadow: 0 0 15px rgba(102, 252, 241, 0.3); }
+.subtitle { font-size: 1.4rem; color: #c5a1ff; margin-bottom: 40px; font-weight: 300; }
+
+.btn {
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 0 10px;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.btn.primary { background-color: var(--accent-glow); color: var(--bg-dark); }
+.btn.secondary { border: 2px solid var(--text-white); color: var(--text-white); }
+.btn:hover { transform: translateY(-2px); }
+
+/* ==========================================================================
+   Timeline, Projects, Skills, Forms (Kept same as before)
+   ========================================================================== */
+.timeline, .project-grid, .skills-wrapper, .contact-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.timeline-card { background: rgba(255, 255, 255, 0.02); border-left: 3px solid var(--accent-purple); padding: 30px; margin-bottom: 20px; }
+.project-card { background-color: var(--bg-light); padding: 35px; border-radius: 16px; margin-bottom: 20px; }
+.skill-tag { background-color: var(--bg-light); padding: 12px 24px; border-radius: 30px; display: inline-block; margin: 5px; }
+.contact-form { background-color: var(--bg-light); padding: 40px; border-radius: 16px; }
+
+/* ==========================================================================
+   Footer & Animations
+   ========================================================================== */
+.footer { text-align: center; padding: 35px; background-color: #060709; color: rgba(255, 255, 255, 0.3); }
+.fade-in { animation: fadeIn ease 1.5s; }
+.slide-up { animation: slideUp cubic-bezier(0.19, 1, 0.22, 1) 1.5s; }
+.pulse { animation: smoothPulse 3s infinite alternate; }
+
+@keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes slideUp { 0% { opacity: 0; transform: translateY(25px); } 100% { opacity: 1; } }
+@keyframes smoothPulse { 0% { box-shadow: 0 0 0px; } 100% { box-shadow: 0 0 15px rgba(102, 252, 241, 0.2); } }
+
+/* ==========================================================================
+   Custom Extensions for Contact Cards & Networks Links
+   ========================================================================== */
+.contact-card-wrapper {
+    background-color: var(--bg-light);
+    padding: 50px 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.contact-info-block {
+    margin-bottom: 30px;
+}
+
+.contact-type {
+    display: block;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--accent-glow);
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.contact-link {
+    font-size: 1.5rem;
+    color: var(--text-white);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+    color: #c5a1ff;
+}
+
+.contact-networks-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.network-btn {
+    padding: 15px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text-white);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(11, 12, 16, 0.4);
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.network-btn:hover {
+    transform: translateY(-3px);
+    background: var(--bg-dark);
+}
+
+/* Platform Specific Subtle Accent Glow Borders on Hover */
+.network-btn.linkedin:hover { border-color: #0077b5; box-shadow: 0 5px 15px rgba(0, 119, 181, 0.2); }
+.network-btn.github:hover { border-color: #ffffff; box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1); }
+.network-btn.instagram:hover { border-color: #e1306c; box-shadow: 0 5px 15px rgba(225, 48, 108, 0.2); }
+
+@media (min-width: 600px) {
+    .contact-networks-grid {
+        flex-direction: row;
+        justify-content: center;
+    }
+    .network-btn {
+        flex: 1;
+    }
+}

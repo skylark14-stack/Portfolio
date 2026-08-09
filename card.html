@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Screen Video Player</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            font-family: sans-serif;
+        }
+
+        /* Container that fills the screen */
+        .video-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures video covers full screen without borders */
+        }
+
+        /* Launch Overlay Prompt */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            cursor: pointer;
+            z-index: 10;
+            transition: opacity 0.3s ease;
+        }
+
+        .overlay h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .overlay p {
+            font-size: 1rem;
+            color: #ccc;
+        }
+
+        .hide {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="video-container" id="videoContainer">
+        <!-- Click Overlay for User Interaction (Required by Browser Autoplay Policy) -->
+        <div class="overlay" id="overlay">
+            <h2>Click Anywhere to Play in Full Screen</h2>
+            <p>Tap/click to launch video</p>
+        </div>
+
+        <!-- Video Element -->
+        <video id="myVideo" controls>
+            <source src="card.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <script>
+        const overlay = document.getElementById('overlay');
+        const video = document.getElementById('myVideo');
+        const container = document.getElementById('videoContainer');
+
+        // Function to trigger full screen across different browser engines
+        function launchFullScreen(element) {
+            if (element.requestFullscreen) {
+                element.requestFullscreen();
+            } else if (element.webkitRequestFullscreen) { /* Safari / iOS */
+                element.webkitRequestFullscreen();
+            } else if (element.msRequestFullscreen) { /* IE/Edge */
+                element.msRequestFullscreen();
+            }
+        }
+
+        // Click handler to trigger full screen & play video
+        overlay.addEventListener('click', () => {
+            // Hide the click prompt overlay
+            overlay.classList.add('hide');
+
+            // Request browser full screen on the container
+            launchFullScreen(container);
+
+            // Play the video
+            video.play();
+        });
+    </script>
+
+</body>
+</html>
